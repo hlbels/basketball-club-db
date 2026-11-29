@@ -116,6 +116,7 @@ CREATE TABLE IF NOT EXISTS ClubMember (
     MemberNo   INT AUTO_INCREMENT,
     PersonID   INT  NOT NULL,
     DateJoined DATE NOT NULL,
+    Gender ENUM('Male', 'Female') NOT NULL,
     CONSTRAINT pk_clubmember PRIMARY KEY (MemberNo),
     CONSTRAINT uq_clubmember_person UNIQUE (PersonID),
     CONSTRAINT fk_clubmember_person FOREIGN KEY (PersonID)
