@@ -1,6 +1,5 @@
 USE cbcs;
-
--- Q8. All minors tied for the tallest current measurement (brief: ages 6–16).
+--Q8: All minors tied for the tallest current measurement 
 WITH Minors AS (
     SELECT l.Name AS LocationName, p.FirstName, p.LastName, mm.Height,
            TIMESTAMPDIFF(YEAR, p.DOB, CURDATE()) AS Age
@@ -23,7 +22,7 @@ FROM Minors
 WHERE Height = (SELECT MAX(Height) FROM Minors)
 ORDER BY Age, LocationName, FirstName, LastName;
 
--- Q9. Members without basketball as a hobby, including members with no hobbies.
+-- Q9: Members without basketball as a hobby and members with no hobbies.
 SELECT p.FirstName, p.LastName, l.Name AS LocationName
 FROM ClubMember AS cm
 JOIN Person AS p ON p.PersonID = cm.PersonID
@@ -39,7 +38,7 @@ WHERE ml.StartDate <= CURDATE()
   )
 ORDER BY LocationName, p.FirstName, p.LastName;
 
--- Q10. Locations with more female members than male members across all ages.
+-- Q10: Find locations with more female members than male members across all ages
 SELECT l.Name AS LocationName,
        COUNT(DISTINCT CASE WHEN cm.Gender = 'Female' THEN cm.MemberNo END) AS GirlsCount,
        COUNT(DISTINCT CASE WHEN cm.Gender = 'Male' THEN cm.MemberNo END) AS BoysCount
@@ -52,7 +51,7 @@ GROUP BY l.LocationID, l.Name
 HAVING GirlsCount > BoysCount
 ORDER BY GirlsCount, LocationName;
 
--- Q11. Current locations with five or more distinct NBA winners.
+-- Q11: Find current locations with five or more distinct NBA winners
 WITH NBAStats AS (
     SELECT np.MemberNo, COUNT(*) AS NBAGamesPlayed,
            SUM(CASE
@@ -86,7 +85,7 @@ JOIN ClubMember AS cm ON cm.MemberNo = lw.MemberNo
 JOIN Person AS p ON p.PersonID = cm.PersonID
 ORDER BY lw.NBAGamesWon DESC, LocationName, p.FirstName, p.LastName;
 
--- Q12. Family members with a current location and no current child association.
+-- Q12: Display family members(name, phone nb) with a current location and no current child association
 SELECT p.FirstName, p.LastName, p.PhoneNumber, l.Name AS LocationName
 FROM FamilyMember AS fm
 JOIN Person AS p ON p.PersonID = fm.PersonID
@@ -103,7 +102,7 @@ WHERE fl.StartDate <= CURDATE()
   )
 ORDER BY LocationName, p.FirstName, p.LastName;
 
--- Q13. One row per location period. Replace the demo ID to inspect another member.
+-- Q13: One row per location period
 SET @report_member_no = 91001;
 
 WITH ClubSessions AS (
@@ -149,7 +148,7 @@ LEFT JOIN NBAStats AS ns ON ns.MemberNo = cm.MemberNo
 WHERE cm.MemberNo = @report_member_no
 ORDER BY ml.StartDate, ml.MemberLocationID;
 
--- Q14. NBA participants, including those with zero wins.
+-- Q14: NBA participants including those with zero wins
 WITH NBAStats AS (
     SELECT np.MemberNo, COUNT(*) AS NBAGamesPlayed,
            SUM(CASE
