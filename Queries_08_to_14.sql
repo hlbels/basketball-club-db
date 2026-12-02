@@ -1,5 +1,5 @@
-USE cbcs;
---Q8: All minors tied for the tallest current measurement 
+USE upc353_2;
+-- Q8: All minors tied for the tallest current measurement
 WITH Minors AS (
     SELECT l.Name AS LocationName, p.FirstName, p.LastName, mm.Height,
            TIMESTAMPDIFF(YEAR, p.DOB, CURDATE()) AS Age
