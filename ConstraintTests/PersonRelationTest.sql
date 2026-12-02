@@ -1,4 +1,4 @@
-USE cbcs;
+USE upc353_2;
 
 SELECT * FROM Person
 WHERE PersonID = -353001

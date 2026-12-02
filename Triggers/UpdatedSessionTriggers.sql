@@ -1,4 +1,4 @@
-use cbcs;
+use upc353_2;
 -- ========================================================================
 -- trigger before session insert
 DROP TRIGGER IF EXISTS trg_Session_Insert;

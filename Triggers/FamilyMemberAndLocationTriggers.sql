@@ -1,4 +1,4 @@
-USE cbcs;
+USE upc353_2;
 
 -- Remove previous versions before reinstalling them.
 DROP TRIGGER IF EXISTS trg_famloc_before_insert;

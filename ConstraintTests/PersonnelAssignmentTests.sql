@@ -1,4 +1,4 @@
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS test_pa_overlap_insert;
 
@@ -127,7 +127,7 @@ DROP PROCEDURE IF EXISTS test_pa_overlap_insert;
 
 
 
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS test_pa_overlap_update;
 
@@ -264,7 +264,7 @@ DROP PROCEDURE IF EXISTS test_pa_overlap_update;
 
 
 
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS test_pa_head_position_insert;
 
@@ -369,7 +369,7 @@ DROP PROCEDURE IF EXISTS test_pa_head_position_insert;
 
 
 
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS test_pa_head_position_update;
 
@@ -484,7 +484,7 @@ DROP PROCEDURE IF EXISTS test_pa_head_position_update;
 
 
 
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS test_pa_gm_role_insert;
 
@@ -589,7 +589,7 @@ DROP PROCEDURE IF EXISTS test_pa_gm_role_insert;
 
 
 
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS test_pa_gm_role_update;
 

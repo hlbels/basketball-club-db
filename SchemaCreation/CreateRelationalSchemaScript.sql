@@ -1,5 +1,5 @@
 -- =====================================================================
--- COMP 353 Fall 2026 - Country Basketball Club System (CBCS)
+-- COMP 353 Fall 2026 - Country Basketball Club System (upc353_2)
 -- 01: DATABASE AND RELATIONAL SCHEMA (SAFE TO RERUN)
 -- Based on TableCreation(3).sql. Designed for MySQL 8.0+.
 --
@@ -9,11 +9,11 @@
 -- Triggers, fee seed records and v_MemberStatus are managed separately.
 -- =====================================================================
 
-CREATE DATABASE IF NOT EXISTS cbcs
+CREATE DATABASE IF NOT EXISTS upc353_2
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_0900_ai_ci;
 
-USE cbcs;
+USE upc353_2;
 
 -- 1. TABLES (created in foreign-key dependency order)
 

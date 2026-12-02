@@ -1,4 +1,4 @@
-use cbcs;
+use upc353_2;
 
 DROP TRIGGER IF EXISTS trg_TeamFormation_Insert;
 

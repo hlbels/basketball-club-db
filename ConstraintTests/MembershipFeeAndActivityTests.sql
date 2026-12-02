@@ -1,5 +1,5 @@
 -- ==========================================================================================================================================================================
-USE cbcs;
+USE upc353_2;
 DROP PROCEDURE IF EXISTS test_membership_fee_age_transition;
 -- this test makes sure, membership is properly calculated for members with different ages.
 -- This tests makes sure, for minors, a membership fee of 100 is calculated and on the other hand a membership fee of 200 is calculated for major members
@@ -108,7 +108,7 @@ DROP PROCEDURE IF EXISTS test_membership_fee_age_transition;
 -- ==========================================================================================================================================================================
 
 -- ==========================================================================================================================================================================
-USE cbcs;
+USE upc353_2;
 DROP PROCEDURE IF EXISTS test_first_year_member_status;
 -- this test makes sure, when a club member is first registered, they remain inactive until they have fully paid their membership fees for that year.
 DELIMITER $$
@@ -223,7 +223,7 @@ DROP PROCEDURE IF EXISTS test_first_year_member_status;
 -- ==========================================================================================================================================================================
 
 -- ==========================================================================================================================================================================
-USE cbcs;
+USE upc353_2;
 DROP PROCEDURE IF EXISTS test_existing_member_status;
 -- this test makes sure, member's activity status is properly calculated.
 -- regardless of their payment in the current year, they must pay the fees for the previous year to be active.
@@ -359,7 +359,7 @@ DROP PROCEDURE IF EXISTS test_existing_member_status;
 -- ==========================================================================================================================================================================
 
 -- ==========================================================================================================================================================================
-USE cbcs;
+USE upc353_2;
 DROP PROCEDURE IF EXISTS test_active_without_current_payment;
 -- test to make sure, for current year if no payment is paid, if they paid for last year they should be active
 -- this test registers a club member, 3 years ago than current year
@@ -450,7 +450,7 @@ DROP PROCEDURE IF EXISTS test_active_without_current_payment;
 -- ==========================================================================================================================================================================
 
 -- ==========================================================================================================================================================================
-USE cbcs;
+USE upc353_2;
 DROP PROCEDURE IF EXISTS test_active_age_transition;
 -- tests to make sure, that when a minor member transitions from 17 to 18, they only need to pay 100 in fees for the previous year and they shuold still be active
 -- this test is making sure the system performs in edge cases
@@ -542,7 +542,7 @@ DROP PROCEDURE IF EXISTS test_active_age_transition;
 -- ==========================================================================================================================================================================
 
 -- ==========================================================================================================================================================================
-USE cbcs;
+USE upc353_2;
 DROP PROCEDURE IF EXISTS test_member_overpayment;
 -- This test makes sure paying over the fees in a membership year doesn't carry over to the next year
 -- this test pays 450 for year x-1, however, the excess doesn't carry over to year x

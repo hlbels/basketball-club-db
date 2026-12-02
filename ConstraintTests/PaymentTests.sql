@@ -1,4 +1,4 @@
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS test_payment_max_installments_insert;
 
@@ -98,7 +98,7 @@ DROP PROCEDURE IF EXISTS test_payment_max_installments_insert;
 
 
 
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS test_payment_max_installments_update;
 

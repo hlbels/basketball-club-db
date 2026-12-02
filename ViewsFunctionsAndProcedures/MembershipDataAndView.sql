@@ -1,4 +1,4 @@
-USE cbcs;
+USE upc353_2;
 
 -- Seed standard categories only if not present.
 INSERT INTO MembershipFee (Category, MinAge, MaxAge, Fee)

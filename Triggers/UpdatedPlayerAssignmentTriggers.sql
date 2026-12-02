@@ -1,4 +1,4 @@
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS ValidatePlayerAssignment;
 

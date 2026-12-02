@@ -1,7 +1,7 @@
--- CBCS: all nine required tasks.
+-- upc353_2: all nine required tasks.
 -- Target: MySQL
 
-USE cbcs;
+USE upc353_2;
 SET @LocationID = 82002;
 SET @MemberNo = 85021;
 

@@ -1,4 +1,4 @@
-use cbcs;
+use upc353_2;
 
 -- A team represents an entity closely related to a location.
 -- If a location is linked to a session that is linked to a session that is either in progress or completed it can't be deleted or updated.

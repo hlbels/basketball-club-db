@@ -1,4 +1,4 @@
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS test_famloc_overlap_insert;
 
@@ -127,7 +127,7 @@ DROP PROCEDURE IF EXISTS test_famloc_overlap_insert;
 
 
 
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS test_famloc_overlap_update;
 

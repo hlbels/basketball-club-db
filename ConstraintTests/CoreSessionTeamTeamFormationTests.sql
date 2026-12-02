@@ -1,4 +1,4 @@
-USE cbcs;
+USE upc353_2;
 
 -- ============================================================================
 -- Test 1: valid coaches, same/different locations, maximum two formations.
@@ -46,10 +46,10 @@ BEGIN
     END IF;
 
     INSERT INTO Location (Name, Type, Street, PostalCode, MaxCapacity)
-    VALUES (CONCAT('CBCS A ', tag), 'Branch', '100 Test Street', 'H9Z 9Z9', 100);
+    VALUES (CONCAT('upc353_2 A ', tag), 'Branch', '100 Test Street', 'H9Z 9Z9', 100);
     SET loc_a = LAST_INSERT_ID();
     INSERT INTO Location (Name, Type, Street, PostalCode, MaxCapacity)
-    VALUES (CONCAT('CBCS B ', tag), 'Branch', '200 Test Street', 'H9Z 9Z9', 100);
+    VALUES (CONCAT('upc353_2 B ', tag), 'Branch', '200 Test Street', 'H9Z 9Z9', 100);
     SET loc_b = LAST_INSERT_ID();
 
     INSERT INTO Team (TeamName, LocationID) VALUES ('Test A', loc_a);
@@ -219,10 +219,10 @@ BEGIN
     END IF;
 
     INSERT INTO Location (Name, Type, Street, PostalCode, MaxCapacity)
-    VALUES (CONCAT('CBCS A ', tag), 'Branch', '100 Test Street', 'H9Z 9Z9', 100);
+    VALUES (CONCAT('upc353_2 A ', tag), 'Branch', '100 Test Street', 'H9Z 9Z9', 100);
     SET loc_a = LAST_INSERT_ID();
     INSERT INTO Location (Name, Type, Street, PostalCode, MaxCapacity)
-    VALUES (CONCAT('CBCS B ', tag), 'Branch', '200 Test Street', 'H9Z 9Z9', 100);
+    VALUES (CONCAT('upc353_2 B ', tag), 'Branch', '200 Test Street', 'H9Z 9Z9', 100);
     SET loc_b = LAST_INSERT_ID();
 
     INSERT INTO Team (TeamName, LocationID) VALUES ('Test A', loc_a);
@@ -419,10 +419,10 @@ BEGIN
     END IF;
 
     INSERT INTO Location (Name, Type, Street, PostalCode, MaxCapacity)
-    VALUES (CONCAT('CBCS A ', tag), 'Branch', '100 Test Street', 'H9Z 9Z9', 100);
+    VALUES (CONCAT('upc353_2 A ', tag), 'Branch', '100 Test Street', 'H9Z 9Z9', 100);
     SET loc_a = LAST_INSERT_ID();
     INSERT INTO Location (Name, Type, Street, PostalCode, MaxCapacity)
-    VALUES (CONCAT('CBCS B ', tag), 'Branch', '200 Test Street', 'H9Z 9Z9', 100);
+    VALUES (CONCAT('upc353_2 B ', tag), 'Branch', '200 Test Street', 'H9Z 9Z9', 100);
     SET loc_b = LAST_INSERT_ID();
 
     INSERT INTO Team (TeamName, LocationID) VALUES ('Test A', loc_a);
@@ -608,10 +608,10 @@ BEGIN
     END IF;
 
     INSERT INTO Location (Name, Type, Street, PostalCode, MaxCapacity)
-    VALUES (CONCAT('CBCS A ', tag), 'Branch', '100 Test Street', 'H9Z 9Z9', 100);
+    VALUES (CONCAT('upc353_2 A ', tag), 'Branch', '100 Test Street', 'H9Z 9Z9', 100);
     SET loc_a = LAST_INSERT_ID();
     INSERT INTO Location (Name, Type, Street, PostalCode, MaxCapacity)
-    VALUES (CONCAT('CBCS B ', tag), 'Branch', '200 Test Street', 'H9Z 9Z9', 100);
+    VALUES (CONCAT('upc353_2 B ', tag), 'Branch', '200 Test Street', 'H9Z 9Z9', 100);
     SET loc_b = LAST_INSERT_ID();
 
     INSERT INTO Team (TeamName, LocationID) VALUES ('Test A', loc_a);
@@ -773,10 +773,10 @@ BEGIN
     END IF;
 
     INSERT INTO Location (Name, Type, Street, PostalCode, MaxCapacity)
-    VALUES (CONCAT('CBCS A ', tag), 'Branch', '100 Test Street', 'H9Z 9Z9', 100);
+    VALUES (CONCAT('upc353_2 A ', tag), 'Branch', '100 Test Street', 'H9Z 9Z9', 100);
     SET loc_a = LAST_INSERT_ID();
     INSERT INTO Location (Name, Type, Street, PostalCode, MaxCapacity)
-    VALUES (CONCAT('CBCS B ', tag), 'Branch', '200 Test Street', 'H9Z 9Z9', 100);
+    VALUES (CONCAT('upc353_2 B ', tag), 'Branch', '200 Test Street', 'H9Z 9Z9', 100);
     SET loc_b = LAST_INSERT_ID();
 
     INSERT INTO Team (TeamName, LocationID) VALUES ('Test A', loc_a);
