@@ -22,7 +22,7 @@ LocationManagers AS (
     JOIN Person person
         ON personnel_assignment.PersonID = person.PersonID
     WHERE personnel_assignment.StartDate <= CURDATE()
-      AND personnel_assignment.EndDate IS NULL
+      AND (personnel_assignment.EndDate IS NULL OR personnel_assignment.EndDate >= CURDATE())
       AND personnel_assignment.Position IN (
           'General Manager', 'Manager'
       )
@@ -37,7 +37,7 @@ PersonnelStatistics AS (
     JOIN Personnel personnel
         ON personnel_assignment.PersonID = personnel.PersonID
     WHERE personnel_assignment.StartDate <= CURDATE()
-      AND personnel_assignment.EndDate IS NULL
+      AND (personnel_assignment.EndDate IS NULL OR personnel_assignment.EndDate >= CURDATE())
     GROUP BY personnel_assignment.LocationID
 ),
 
@@ -55,16 +55,16 @@ CurrentMembers AS (
     JOIN v_MemberStatus member_status
         ON club_member.MemberNo = member_status.MemberNo
     WHERE member_location.StartDate <= CURDATE()
-      AND member_location.EndDate IS NULL
+      AND (member_location.EndDate IS NULL OR member_location.EndDate >= CURDATE())
 ),
 
 -- Count members in the four membership categories.
 MembershipStatistics AS (
     SELECT LocationID,
-           SUM(Age < 17 AND Status = 'Active') AS ActiveMinors,
-           SUM(Age >= 17 AND Status = 'Active') AS ActiveMajors,
-           SUM(Age < 17 AND Status = 'Inactive') AS InactiveMinors,
-           SUM(Age >= 17 AND Status = 'Inactive') AS InactiveMajors
+           SUM(Age < 17 AND CAST(Status AS BINARY) = 'Active') AS ActiveMinors,
+           SUM(Age >= 17 AND CAST(Status AS BINARY) = 'Active') AS ActiveMajors,
+           SUM(Age < 17 AND CAST(Status AS BINARY) = 'Inactive') AS InactiveMinors,
+           SUM(Age >= 17 AND CAST(Status AS BINARY) = 'Inactive') AS InactiveMajors
     FROM CurrentMembers
     GROUP BY LocationID
 ),

@@ -85,7 +85,7 @@ JOIN ClubMember AS cm ON cm.MemberNo = lw.MemberNo
 JOIN Person AS p ON p.PersonID = cm.PersonID
 ORDER BY lw.NBAGamesWon DESC, LocationName, p.FirstName, p.LastName;
 
--- Q12: Display family members(name, phone nb) with a current location and no current child association
+-- Q12: Display family members(name, phone nb) with a current location and no child association
 SELECT p.FirstName, p.LastName, p.PhoneNumber, l.Name AS LocationName
 FROM FamilyMember AS fm
 JOIN Person AS p ON p.PersonID = fm.PersonID
@@ -97,8 +97,6 @@ WHERE fl.StartDate <= CURDATE()
       SELECT 1
       FROM MemberFamily AS mf
       WHERE mf.FamilyPersonID = fm.PersonID
-        AND mf.StartDate <= CURDATE()
-        AND (mf.EndDate IS NULL OR mf.EndDate >= CURDATE())
   )
 ORDER BY LocationName, p.FirstName, p.LastName;
 
