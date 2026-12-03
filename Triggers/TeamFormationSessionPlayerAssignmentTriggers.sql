@@ -1,4 +1,4 @@
-USE cbcs;
+USE upc353_2;
 
 DROP PROCEDURE IF EXISTS ValidatePlayerAssignment;
 
@@ -128,6 +128,15 @@ BEGIN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT =
             'Player has another session within three hours';
+
+    END IF;
+
+    -- constraint 4 -- member needs to be active to participate
+    IF NOT IsMemberActive(p_MemberNo, v_SessionDate) THEN
+
+    SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT =
+        'Player is not active for the session date';
 
     END IF;
 
@@ -366,6 +375,26 @@ BEGIN
         END IF;
 
     END IF;
+
+    -- Verify financial eligibility of all assigned players
+    -- on the new session date.
+    IF EXISTS (
+        SELECT 1
+        FROM TeamFormation tf
+        JOIN PlayerAssignment pa
+            ON pa.FormationID = tf.FormationID
+        WHERE tf.SessionID = OLD.SessionID
+          AND NOT IsMemberActive(
+              pa.MemberNo, NEW.SessionDate
+          )
+    ) THEN
+
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT =
+            'New session date makes a player financially ineligible';
+
+    END IF;
+
 
 END$$
 

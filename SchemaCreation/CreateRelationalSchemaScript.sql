@@ -1,5 +1,5 @@
 -- =====================================================================
--- COMP 353 Fall 2026 - Country Basketball Club System (CBCS)
+-- COMP 353 Fall 2026 - Country Basketball Club System (upc353_2)
 -- 01: DATABASE AND RELATIONAL SCHEMA (SAFE TO RERUN)
 -- Based on TableCreation(3).sql. Designed for MySQL 8.0+.
 --
@@ -9,13 +9,23 @@
 -- Triggers, fee seed records and v_MemberStatus are managed separately.
 -- =====================================================================
 
-CREATE DATABASE IF NOT EXISTS cbcs
+CREATE DATABASE IF NOT EXISTS upc353_2
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_0900_ai_ci;
 
-USE cbcs;
+USE upc353_2;
 
 -- 1. TABLES (created in foreign-key dependency order)
+
+-- BCNF: PostalCode -> City, Province is stored once here instead of
+-- being repeated in Person and Location. Filled as postal codes are used.
+CREATE TABLE IF NOT EXISTS PostalArea (
+    PostalCode VARCHAR(7)  NOT NULL,
+    City       VARCHAR(50) NOT NULL,
+    Province   CHAR(2)     NOT NULL,
+    CONSTRAINT pk_postalarea PRIMARY KEY (PostalCode)
+) ENGINE=InnoDB;
+
 
 CREATE TABLE IF NOT EXISTS Person (
     PersonID     INT AUTO_INCREMENT,
@@ -24,15 +34,15 @@ CREATE TABLE IF NOT EXISTS Person (
     DOB          DATE         NOT NULL,
     SSN          CHAR(11)     NOT NULL,
     MedCardNo    VARCHAR(20)  NULL,
-    PhoneNumber  VARCHAR(20)  NULL,
-    EmailAddress VARCHAR(100) NULL,
-    Street       VARCHAR(100) NULL,
-    City         VARCHAR(50)  NULL,
-    Province     CHAR(2)      NULL,
-    PostalCode   VARCHAR(7)   NULL,
+    PhoneNumber  VARCHAR(20)  NOT NULL,
+    EmailAddress VARCHAR(100) NOT NULL,
+    Street       VARCHAR(100) NOT NULL,
+    PostalCode   VARCHAR(7)   NOT NULL, -- City/Province come from PostalArea
     CONSTRAINT pk_person PRIMARY KEY (PersonID),
     CONSTRAINT uq_person_ssn UNIQUE (SSN),
     CONSTRAINT uq_person_medcard UNIQUE (MedCardNo),
+    CONSTRAINT fk_person_postal FOREIGN KEY (PostalCode)
+        REFERENCES PostalArea(PostalCode) ON UPDATE CASCADE,
     KEY idx_person_dob (DOB)
 ) ENGINE=InnoDB;
 
@@ -42,13 +52,13 @@ CREATE TABLE IF NOT EXISTS Location (
     Name        VARCHAR(80)  NOT NULL,
     Type        ENUM('Head','Branch') NOT NULL,
     Street      VARCHAR(100) NOT NULL,
-    City        VARCHAR(50)  NOT NULL,
-    Province    CHAR(2)      NOT NULL,
-    PostalCode  VARCHAR(7)   NOT NULL,
+    PostalCode  VARCHAR(7)   NOT NULL,       -- City/Province come from PostalArea
     WebAddress  VARCHAR(150) NULL,
     MaxCapacity INT          NOT NULL,
     CONSTRAINT pk_location PRIMARY KEY (LocationID),
     CONSTRAINT uq_location_name UNIQUE (Name),
+    CONSTRAINT fk_location_postal FOREIGN KEY (PostalCode)
+        REFERENCES PostalArea(PostalCode) ON UPDATE CASCADE,
     CONSTRAINT ck_location_capacity CHECK (MaxCapacity > 0)
 );
 
@@ -83,8 +93,10 @@ CREATE TABLE IF NOT EXISTS PersonnelAssignment (
         REFERENCES Personnel(PersonID) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_pa_location FOREIGN KEY (LocationID)
         REFERENCES Location(LocationID) ON UPDATE CASCADE,
-    CONSTRAINT ck_pa_dates CHECK (EndDate IS NULL OR EndDate >= StartDate),
-    CONSTRAINT uq_pa_person_loc_start UNIQUE (PersonID, LocationID, StartDate)
+    CONSTRAINT ck_pa_dates CHECK (EndDate IS NULL OR EndDate >= StartDate)
+    -- this was placed here in the warm up project, but upon further inspection
+    -- this constraint is useless 
+    -- CONSTRAINT uq_pa_person_loc_start UNIQUE (PersonID, LocationID, StartDate)
 ) ENGINE=InnoDB;
 
 
@@ -107,8 +119,10 @@ CREATE TABLE IF NOT EXISTS FamilyLocation (
         REFERENCES FamilyMember(PersonID) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_famloc_location FOREIGN KEY (LocationID)
         REFERENCES Location(LocationID) ON UPDATE CASCADE,
-    CONSTRAINT ck_famloc_dates CHECK (EndDate IS NULL OR EndDate >= StartDate),
-    CONSTRAINT uq_famloc UNIQUE (PersonID, LocationID, StartDate)
+    CONSTRAINT ck_famloc_dates CHECK (EndDate IS NULL OR EndDate >= StartDate)
+    -- this was places here in the warm up project,
+    -- but we have realised its not necessary.
+    -- CONSTRAINT uq_famloc UNIQUE (PersonID, LocationID, StartDate)
 ) ENGINE=InnoDB;
 
 
@@ -136,7 +150,8 @@ CREATE TABLE IF NOT EXISTS MemberLocation (
     CONSTRAINT fk_memloc_location FOREIGN KEY (LocationID)
         REFERENCES Location(LocationID) ON UPDATE CASCADE,
     CONSTRAINT ck_memloc_dates CHECK (EndDate IS NULL OR EndDate >= StartDate),
-    CONSTRAINT uq_memloc UNIQUE (MemberNo, LocationID, StartDate),
+    -- constraint is unnecessary
+    -- CONSTRAINT uq_memloc UNIQUE (MemberNo, LocationID, StartDate),
     KEY idx_memloc_current (MemberNo, EndDate)
 ) ENGINE=InnoDB;
 
@@ -228,11 +243,12 @@ CREATE TABLE IF NOT EXISTS NBAGame (
 ) ENGINE=InnoDB;
 
 
+-- 3NF: TeamPlayedAgainst was removed because (GameID, TeamPlayedFor) -> TeamPlayedAgainst
+-- (transitive). The opponent is derived from NBAGame: the team that is not TeamPlayedFor.
 CREATE TABLE IF NOT EXISTS NBAPlay (
     GameID              INT         NOT NULL,
     MemberNo            INT         NOT NULL,
     TeamPlayedFor       VARCHAR(60) NOT NULL,
-    TeamPlayedAgainst   VARCHAR(60) NOT NULL,
     PlayerScore         INT         NOT NULL DEFAULT 0,
     PerformanceDetails  VARCHAR(255) NULL,   
     CONSTRAINT pk_nbaplay PRIMARY KEY (GameID, MemberNo),
@@ -240,6 +256,5 @@ CREATE TABLE IF NOT EXISTS NBAPlay (
         REFERENCES NBAGame(GameID) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_nbaplay_member FOREIGN KEY (MemberNo)
         REFERENCES ClubMember(MemberNo) ON UPDATE CASCADE,
-    CONSTRAINT ck_nbaplay_teams CHECK (TeamPlayedFor <> TeamPlayedAgainst),
     CONSTRAINT ck_nbaplay_score CHECK (PlayerScore >= 0)
 ) ENGINE=InnoDB;

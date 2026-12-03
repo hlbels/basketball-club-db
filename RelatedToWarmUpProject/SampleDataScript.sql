@@ -1,217 +1,217 @@
-USE cbcs;
+USE upc353_2;
 
 -- Person (42 demo records) 
 -- Columns: PersonID, FirstName, LastName, DOB, SSN, MedCardNo, PhoneNumber, EmailAddress, Street, City, Province, PostalCode
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81001, 'Alexandre', 'Roy', '1990-02-15', '000-40-0001', 'DEMO-MC-001', '514-555-1001', 'cbcs.demo01@example.com', '101 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81001, 'Alexandre', 'Roy', '1990-02-15', '000-40-0001', 'DEMO-MC-001', '514-555-1001', 'upc353_2.demo01@example.com', '101 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81001);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81002, 'Nadia', 'Tremblay', '1992-09-08', '000-40-0002', 'DEMO-MC-002', '514-555-1002', 'cbcs.demo02@example.com', '102 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81002, 'Nadia', 'Tremblay', '1992-09-08', '000-40-0002', 'DEMO-MC-002', '514-555-1002', 'upc353_2.demo02@example.com', '102 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81002);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81003, 'Michel', 'Gagnon', '1978-03-20', '000-40-0003', 'DEMO-MC-003', '514-555-1003', 'cbcs.demo03@example.com', '103 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81003, 'Michel', 'Gagnon', '1978-03-20', '000-40-0003', 'DEMO-MC-003', '514-555-1003', 'upc353_2.demo03@example.com', '103 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81003);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81004, 'Sophie', 'Bouchard', '1981-04-11', '000-40-0004', 'DEMO-MC-004', '514-555-1004', 'cbcs.demo04@example.com', '104 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81004, 'Sophie', 'Bouchard', '1981-04-11', '000-40-0004', 'DEMO-MC-004', '514-555-1004', 'upc353_2.demo04@example.com', '104 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81004);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81005, 'David', 'Lefebvre', '1984-11-09', '000-40-0005', 'DEMO-MC-005', '514-555-1005', 'cbcs.demo05@example.com', '105 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81005, 'David', 'Lefebvre', '1984-11-09', '000-40-0005', 'DEMO-MC-005', '514-555-1005', 'upc353_2.demo05@example.com', '105 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81005);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81006, 'Chloé', 'Fortin', '1980-01-17', '000-40-0006', 'DEMO-MC-006', '514-555-1006', 'cbcs.demo06@example.com', '106 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81006, 'Chloé', 'Fortin', '1980-01-17', '000-40-0006', 'DEMO-MC-006', '514-555-1006', 'upc353_2.demo06@example.com', '106 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81006);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81007, 'Éric', 'Morin', '1983-06-04', '000-40-0007', 'DEMO-MC-007', '514-555-1007', 'cbcs.demo07@example.com', '107 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81007, 'Éric', 'Morin', '1983-06-04', '000-40-0007', 'DEMO-MC-007', '514-555-1007', 'upc353_2.demo07@example.com', '107 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81007);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81008, 'Amélie', 'Poirier', '1988-10-20', '000-40-0008', 'DEMO-MC-008', '514-555-1008', 'cbcs.demo08@example.com', '108 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81008, 'Amélie', 'Poirier', '1988-10-20', '000-40-0008', 'DEMO-MC-008', '514-555-1008', 'upc353_2.demo08@example.com', '108 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81008);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81009, 'Marc', 'Pelletier', '1991-12-05', '000-40-0009', 'DEMO-MC-009', '514-555-1009', 'cbcs.demo09@example.com', '109 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81009, 'Marc', 'Pelletier', '1991-12-05', '000-40-0009', 'DEMO-MC-009', '514-555-1009', 'upc353_2.demo09@example.com', '109 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81009);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81010, 'Isabelle', 'Côté', '1990-08-12', '000-40-0010', 'DEMO-MC-010', '514-555-1010', 'cbcs.demo10@example.com', '110 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81010, 'Isabelle', 'Côté', '1990-08-12', '000-40-0010', 'DEMO-MC-010', '514-555-1010', 'upc353_2.demo10@example.com', '110 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81010);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81011, 'Julien', 'Mercier', '1986-02-27', '000-40-0011', 'DEMO-MC-011', '514-555-1011', 'cbcs.demo11@example.com', '111 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81011, 'Julien', 'Mercier', '1986-02-27', '000-40-0011', 'DEMO-MC-011', '514-555-1011', 'upc353_2.demo11@example.com', '111 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81011);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81012, 'Karine', 'Dufour', '1990-09-03', '000-40-0012', 'DEMO-MC-012', '514-555-1012', 'cbcs.demo12@example.com', '112 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81012, 'Karine', 'Dufour', '1990-09-03', '000-40-0012', 'DEMO-MC-012', '514-555-1012', 'upc353_2.demo12@example.com', '112 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81012);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81013, 'Samuel', 'Lavoie', '1998-05-06', '000-40-0013', 'DEMO-MC-013', '514-555-1013', 'cbcs.demo13@example.com', '113 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81013, 'Samuel', 'Lavoie', '1998-05-06', '000-40-0013', 'DEMO-MC-013', '514-555-1013', 'upc353_2.demo13@example.com', '113 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81013);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81014, 'Camille', 'Girard', '2000-12-16', '000-40-0014', 'DEMO-MC-014', '514-555-1014', 'cbcs.demo14@example.com', '114 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81014, 'Camille', 'Girard', '2000-12-16', '000-40-0014', 'DEMO-MC-014', '514-555-1014', 'upc353_2.demo14@example.com', '114 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81014);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81015, 'Olivier', 'Dupuis', '2002-06-22', '000-40-0015', 'DEMO-MC-015', '514-555-1015', 'cbcs.demo15@example.com', '115 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81015, 'Olivier', 'Dupuis', '2002-06-22', '000-40-0015', 'DEMO-MC-015', '514-555-1015', 'upc353_2.demo15@example.com', '115 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81015);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81016, 'Emma', 'Bergeron', '2001-07-09', '000-40-0016', 'DEMO-MC-016', '514-555-1016', 'cbcs.demo16@example.com', '116 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81016, 'Emma', 'Bergeron', '2001-07-09', '000-40-0016', 'DEMO-MC-016', '514-555-1016', 'upc353_2.demo16@example.com', '116 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81016);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81017, 'Louis', 'Beaulieu', '1999-01-02', '000-40-0017', 'DEMO-MC-017', '514-555-1017', 'cbcs.demo17@example.com', '117 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81017, 'Louis', 'Beaulieu', '1999-01-02', '000-40-0017', 'DEMO-MC-017', '514-555-1017', 'upc353_2.demo17@example.com', '117 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81017);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81018, 'Maya', 'Deschamps', '2003-09-15', '000-40-0018', 'DEMO-MC-018', '514-555-1018', 'cbcs.demo18@example.com', '118 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81018, 'Maya', 'Deschamps', '2003-09-15', '000-40-0018', 'DEMO-MC-018', '514-555-1018', 'upc353_2.demo18@example.com', '118 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81018);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81019, 'Adam', 'Turcotte', '2002-08-03', '000-40-0019', 'DEMO-MC-019', '514-555-1019', 'cbcs.demo19@example.com', '119 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81019, 'Adam', 'Turcotte', '2002-08-03', '000-40-0019', 'DEMO-MC-019', '514-555-1019', 'upc353_2.demo19@example.com', '119 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81019);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81020, 'Jade', 'Lemieux', '1997-04-01', '000-40-0020', 'DEMO-MC-020', '514-555-1020', 'cbcs.demo20@example.com', '120 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81020, 'Jade', 'Lemieux', '1997-04-01', '000-40-0020', 'DEMO-MC-020', '514-555-1020', 'upc353_2.demo20@example.com', '120 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81020);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81021, 'Noah', 'Roy', '2011-03-12', '000-40-0021', 'DEMO-MC-021', '514-555-1021', 'cbcs.demo21@example.com', '121 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81021, 'Noah', 'Roy', '2011-03-12', '000-40-0021', 'DEMO-MC-021', '514-555-1021', 'upc353_2.demo21@example.com', '121 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81021);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81022, 'Léa', 'Roy', '2013-04-22', '000-40-0022', 'DEMO-MC-022', '514-555-1022', 'cbcs.demo22@example.com', '122 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81022, 'Léa', 'Roy', '2013-04-22', '000-40-0022', 'DEMO-MC-022', '514-555-1022', 'upc353_2.demo22@example.com', '122 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81022);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81023, 'Émile', 'Tremblay', '2012-05-09', '000-40-0023', 'DEMO-MC-023', '514-555-1023', 'cbcs.demo23@example.com', '123 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81023, 'Émile', 'Tremblay', '2012-05-09', '000-40-0023', 'DEMO-MC-023', '514-555-1023', 'upc353_2.demo23@example.com', '123 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81023);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81024, 'Alice', 'Tremblay', '2013-10-18', '000-40-0024', 'DEMO-MC-024', '514-555-1024', 'cbcs.demo24@example.com', '124 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81024, 'Alice', 'Tremblay', '2013-10-18', '000-40-0024', 'DEMO-MC-024', '514-555-1024', 'upc353_2.demo24@example.com', '124 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81024);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81025, 'Zoé', 'Gagnon', '2014-06-11', '000-40-0025', 'DEMO-MC-025', '514-555-1025', 'cbcs.demo25@example.com', '125 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81025, 'Zoé', 'Gagnon', '2014-06-11', '000-40-0025', 'DEMO-MC-025', '514-555-1025', 'upc353_2.demo25@example.com', '125 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81025);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81026, 'Nathan', 'Bouchard', '2016-02-16', '000-40-0026', 'DEMO-MC-026', '514-555-1026', 'cbcs.demo26@example.com', '126 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81026, 'Nathan', 'Bouchard', '2016-02-16', '000-40-0026', 'DEMO-MC-026', '514-555-1026', 'upc353_2.demo26@example.com', '126 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81026);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81027, 'Eva', 'Martin', '2015-07-21', '000-40-0027', 'DEMO-MC-027', '514-555-1027', 'cbcs.demo27@example.com', '127 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81027, 'Eva', 'Martin', '2015-07-21', '000-40-0027', 'DEMO-MC-027', '514-555-1027', 'upc353_2.demo27@example.com', '127 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81027);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81028, 'Liam', 'Martin', '2012-01-03', '000-40-0028', 'DEMO-MC-028', '514-555-1028', 'cbcs.demo28@example.com', '128 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81028, 'Liam', 'Martin', '2012-01-03', '000-40-0028', 'DEMO-MC-028', '514-555-1028', 'upc353_2.demo28@example.com', '128 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81028);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81029, 'Sarah', 'Nguyen', '2017-07-12', '000-40-0029', 'DEMO-MC-029', '514-555-1029', 'cbcs.demo29@example.com', '129 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81029, 'Sarah', 'Nguyen', '2017-07-12', '000-40-0029', 'DEMO-MC-029', '514-555-1029', 'upc353_2.demo29@example.com', '129 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81029);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81030, 'Hugo', 'Singh', '2014-08-01', '000-40-0030', 'DEMO-MC-030', '514-555-1030', 'cbcs.demo30@example.com', '130 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81030, 'Hugo', 'Singh', '2014-08-01', '000-40-0030', 'DEMO-MC-030', '514-555-1030', 'upc353_2.demo30@example.com', '130 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81030);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81031, 'Inès', 'Dubois', '2016-09-06', '000-40-0031', 'DEMO-MC-031', '514-555-1031', 'cbcs.demo31@example.com', '131 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81031, 'Inès', 'Dubois', '2016-09-06', '000-40-0031', 'DEMO-MC-031', '514-555-1031', 'upc353_2.demo31@example.com', '131 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81031);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81032, 'Lucas', 'Moreau', '2018-01-26', '000-40-0032', 'DEMO-MC-032', '514-555-1032', 'cbcs.demo32@example.com', '132 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81032, 'Lucas', 'Moreau', '2018-01-26', '000-40-0032', 'DEMO-MC-032', '514-555-1032', 'upc353_2.demo32@example.com', '132 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81032);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81033, 'Mila', 'Khan', '2017-12-08', '000-40-0033', 'DEMO-MC-033', '514-555-1033', 'cbcs.demo33@example.com', '133 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81033, 'Mila', 'Khan', '2017-12-08', '000-40-0033', 'DEMO-MC-033', '514-555-1033', 'upc353_2.demo33@example.com', '133 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81033);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81034, 'Thomas', 'Khan', '2019-04-05', '000-40-0034', 'DEMO-MC-034', '514-555-1034', 'cbcs.demo34@example.com', '134 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81034, 'Thomas', 'Khan', '2019-04-05', '000-40-0034', 'DEMO-MC-034', '514-555-1034', 'upc353_2.demo34@example.com', '134 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81034);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81035, 'Claire', 'Martin', '1984-02-17', '000-40-0035', 'DEMO-MC-035', '514-555-1035', 'cbcs.demo35@example.com', '135 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81035, 'Claire', 'Martin', '1984-02-17', '000-40-0035', 'DEMO-MC-035', '514-555-1035', 'upc353_2.demo35@example.com', '135 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81035);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81036, 'Linh', 'Nguyen', '1982-04-05', '000-40-0036', 'DEMO-MC-036', '514-555-1036', 'cbcs.demo36@example.com', '136 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81036, 'Linh', 'Nguyen', '1982-04-05', '000-40-0036', 'DEMO-MC-036', '514-555-1036', 'upc353_2.demo36@example.com', '136 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81036);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81037, 'Raj', 'Singh', '1979-09-11', '000-40-0037', 'DEMO-MC-037', '514-555-1037', 'cbcs.demo37@example.com', '137 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81037, 'Raj', 'Singh', '1979-09-11', '000-40-0037', 'DEMO-MC-037', '514-555-1037', 'upc353_2.demo37@example.com', '137 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81037);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81038, 'Anaïs', 'Dubois', '1987-11-23', '000-40-0038', 'DEMO-MC-038', '514-555-1038', 'cbcs.demo38@example.com', '138 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81038, 'Anaïs', 'Dubois', '1987-11-23', '000-40-0038', 'DEMO-MC-038', '514-555-1038', 'upc353_2.demo38@example.com', '138 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81038);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81039, 'Pascal', 'Moreau', '1980-07-29', '000-40-0039', 'DEMO-MC-039', '514-555-1039', 'cbcs.demo39@example.com', '139 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81039, 'Pascal', 'Moreau', '1980-07-29', '000-40-0039', 'DEMO-MC-039', '514-555-1039', 'upc353_2.demo39@example.com', '139 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81039);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81040, 'Fatima', 'Khan', '1986-03-03', '000-40-0040', 'DEMO-MC-040', '514-555-1040', 'cbcs.demo40@example.com', '140 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81040, 'Fatima', 'Khan', '1986-03-03', '000-40-0040', 'DEMO-MC-040', '514-555-1040', 'upc353_2.demo40@example.com', '140 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81040);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81041, 'Marie', 'Landry', '1985-04-08', '000-40-0041', 'DEMO-MC-041', '514-555-1041', 'cbcs.demo41@example.com', '141 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81041, 'Marie', 'Landry', '1985-04-08', '000-40-0041', 'DEMO-MC-041', '514-555-1041', 'upc353_2.demo41@example.com', '141 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81041);
 
 INSERT INTO `Person` (`PersonID`, `FirstName`, `LastName`, `DOB`, `SSN`, `MedCardNo`, `PhoneNumber`, `EmailAddress`, `Street`, `City`, `Province`, `PostalCode`)
-SELECT 81042, 'Elena', 'Landry', '2016-07-20', '000-40-0042', 'DEMO-MC-042', '514-555-1042', 'cbcs.demo42@example.com', '142 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
+SELECT 81042, 'Elena', 'Landry', '2016-07-20', '000-40-0042', 'DEMO-MC-042', '514-555-1042', 'upc353_2.demo42@example.com', '142 Demo Street', 'Montréal', 'QC', 'H2X 1A1'
 WHERE NOT EXISTS (SELECT 1 FROM `Person` WHERE `PersonID` = 81042);
 
 -- Location (1 demo records) — one Head inserted first
 -- Columns: LocationID, Name, Type, Street, City, Province, PostalCode, WebAddress, MaxCapacity
 INSERT INTO `Location` (`LocationID`, `Name`, `Type`, `Street`, `City`, `Province`, `PostalCode`, `WebAddress`, `MaxCapacity`)
-SELECT 82001, 'CBCS Montreal Central', 'Head', '101 Training Avenue', 'Montréal', 'QC', 'H2X 1A1', 'https://example.com/cbcs/montreal', 150
+SELECT 82001, 'upc353_2 Montreal Central', 'Head', '101 Training Avenue', 'Montréal', 'QC', 'H2X 1A1', 'https://example.com/upc353_2/montreal', 150
 WHERE NOT EXISTS (SELECT 1 FROM `Location` WHERE `LocationID` = 82001);
 
 -- Location (9 demo records) — nine branches
 -- Columns: LocationID, Name, Type, Street, City, Province, PostalCode, WebAddress, MaxCapacity
 INSERT INTO `Location` (`LocationID`, `Name`, `Type`, `Street`, `City`, `Province`, `PostalCode`, `WebAddress`, `MaxCapacity`)
-SELECT 82002, 'CBCS Laval', 'Branch', '202 Court Street', 'Laval', 'QC', 'H7A 1B2', 'https://example.com/cbcs/laval', 90
+SELECT 82002, 'upc353_2 Laval', 'Branch', '202 Court Street', 'Laval', 'QC', 'H7A 1B2', 'https://example.com/upc353_2/laval', 90
 WHERE NOT EXISTS (SELECT 1 FROM `Location` WHERE `LocationID` = 82002);
 
 INSERT INTO `Location` (`LocationID`, `Name`, `Type`, `Street`, `City`, `Province`, `PostalCode`, `WebAddress`, `MaxCapacity`)
-SELECT 82003, 'CBCS Longueuil', 'Branch', '303 Hoops Boulevard', 'Longueuil', 'QC', 'J4B 2C3', 'https://example.com/cbcs/longueuil', 90
+SELECT 82003, 'upc353_2 Longueuil', 'Branch', '303 Hoops Boulevard', 'Longueuil', 'QC', 'J4B 2C3', 'https://example.com/upc353_2/longueuil', 90
 WHERE NOT EXISTS (SELECT 1 FROM `Location` WHERE `LocationID` = 82003);
 
 INSERT INTO `Location` (`LocationID`, `Name`, `Type`, `Street`, `City`, `Province`, `PostalCode`, `WebAddress`, `MaxCapacity`)
-SELECT 82004, 'CBCS Brossard', 'Branch', '404 Basket Road', 'Brossard', 'QC', 'J4W 3D4', 'https://example.com/cbcs/brossard', 80
+SELECT 82004, 'upc353_2 Brossard', 'Branch', '404 Basket Road', 'Brossard', 'QC', 'J4W 3D4', 'https://example.com/upc353_2/brossard', 80
 WHERE NOT EXISTS (SELECT 1 FROM `Location` WHERE `LocationID` = 82004);
 
 INSERT INTO `Location` (`LocationID`, `Name`, `Type`, `Street`, `City`, `Province`, `PostalCode`, `WebAddress`, `MaxCapacity`)
-SELECT 82005, 'CBCS West Island', 'Branch', '505 Training Lane', 'Pointe-Claire', 'QC', 'H9R 4E5', 'https://example.com/cbcs/westisland', 80
+SELECT 82005, 'upc353_2 West Island', 'Branch', '505 Training Lane', 'Pointe-Claire', 'QC', 'H9R 4E5', 'https://example.com/upc353_2/westisland', 80
 WHERE NOT EXISTS (SELECT 1 FROM `Location` WHERE `LocationID` = 82005);
 
 INSERT INTO `Location` (`LocationID`, `Name`, `Type`, `Street`, `City`, `Province`, `PostalCode`, `WebAddress`, `MaxCapacity`)
-SELECT 82006, 'CBCS Verdun', 'Branch', '606 Team Avenue', 'Montréal', 'QC', 'H4G 5F6', 'https://example.com/cbcs/verdun', 75
+SELECT 82006, 'upc353_2 Verdun', 'Branch', '606 Team Avenue', 'Montréal', 'QC', 'H4G 5F6', 'https://example.com/upc353_2/verdun', 75
 WHERE NOT EXISTS (SELECT 1 FROM `Location` WHERE `LocationID` = 82006);
 
 INSERT INTO `Location` (`LocationID`, `Name`, `Type`, `Street`, `City`, `Province`, `PostalCode`, `WebAddress`, `MaxCapacity`)
-SELECT 82007, 'CBCS Saint-Laurent', 'Branch', '707 Athlete Drive', 'Montréal', 'QC', 'H4S 6G7', 'https://example.com/cbcs/saintlaurent', 75
+SELECT 82007, 'upc353_2 Saint-Laurent', 'Branch', '707 Athlete Drive', 'Montréal', 'QC', 'H4S 6G7', 'https://example.com/upc353_2/saintlaurent', 75
 WHERE NOT EXISTS (SELECT 1 FROM `Location` WHERE `LocationID` = 82007);
 
 INSERT INTO `Location` (`LocationID`, `Name`, `Type`, `Street`, `City`, `Province`, `PostalCode`, `WebAddress`, `MaxCapacity`)
-SELECT 82008, 'CBCS Quebec City', 'Branch', '808 Gym Street', 'Québec', 'QC', 'G1A 7H8', 'https://example.com/cbcs/quebec', 90
+SELECT 82008, 'upc353_2 Quebec City', 'Branch', '808 Gym Street', 'Québec', 'QC', 'G1A 7H8', 'https://example.com/upc353_2/quebec', 90
 WHERE NOT EXISTS (SELECT 1 FROM `Location` WHERE `LocationID` = 82008);
 
 INSERT INTO `Location` (`LocationID`, `Name`, `Type`, `Street`, `City`, `Province`, `PostalCode`, `WebAddress`, `MaxCapacity`)
-SELECT 82009, 'CBCS Sherbrooke', 'Branch', '909 Victory Lane', 'Sherbrooke', 'QC', 'J1A 8J9', 'https://example.com/cbcs/sherbrooke', 70
+SELECT 82009, 'upc353_2 Sherbrooke', 'Branch', '909 Victory Lane', 'Sherbrooke', 'QC', 'J1A 8J9', 'https://example.com/upc353_2/sherbrooke', 70
 WHERE NOT EXISTS (SELECT 1 FROM `Location` WHERE `LocationID` = 82009);
 
 INSERT INTO `Location` (`LocationID`, `Name`, `Type`, `Street`, `City`, `Province`, `PostalCode`, `WebAddress`, `MaxCapacity`)
-SELECT 82010, 'CBCS Gatineau', 'Branch', '1100 Sports Avenue', 'Gatineau', 'QC', 'J8X 9K1', 'https://example.com/cbcs/gatineau', 80
+SELECT 82010, 'upc353_2 Gatineau', 'Branch', '1100 Sports Avenue', 'Gatineau', 'QC', 'J8X 9K1', 'https://example.com/upc353_2/gatineau', 80
 WHERE NOT EXISTS (SELECT 1 FROM `Location` WHERE `LocationID` = 82010);
 
 -- LocationPhone (11 demo records)

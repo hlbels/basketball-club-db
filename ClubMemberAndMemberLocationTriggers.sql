@@ -1,4 +1,4 @@
-USE cbcs;
+USE upc353_2;
 
 DROP TRIGGER IF EXISTS trg_person_dob_insert;
 DROP TRIGGER IF EXISTS trg_person_dob_update;
