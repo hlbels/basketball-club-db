@@ -1,6 +1,9 @@
 use upc353_2;
 
 DROP TRIGGER IF EXISTS trg_TeamFormation_Insert;
+DROP TRIGGER IF EXISTS trg_TeamFormation_Update;
+DROP TRIGGER IF EXISTS trg_TeamFormation_Delete;
+
 
 DELIMITER $$
 -- a formation can only be created for a scheduled session
@@ -68,10 +71,6 @@ BEGIN
 END$$
 
 DELIMITER ;
-
-
-
-DROP TRIGGER IF EXISTS trg_TeamFormation_Update;
 
 DELIMITER $$
 -- If session is scheduled then details can be modified
@@ -203,10 +202,6 @@ BEGIN
 END$$
 
 DELIMITER ;
-
-
-
-DROP TRIGGER IF EXISTS trg_TeamFormation_Delete;
 
 DELIMITER $$
 -- a session can only be deleted only if its scheduled or else no

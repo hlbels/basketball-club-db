@@ -1,6 +1,7 @@
 use upc353_2;
 
 DROP TRIGGER IF EXISTS trg_Team_Update;
+DROP TRIGGER IF EXISTS trg_Team_Delete;
 
 DELIMITER $$
 -- a team can only be updated, if it has no formations linked to inprogress or completed session
@@ -58,9 +59,6 @@ BEGIN
 END$$
 
 DELIMITER ;
-
-
-DROP TRIGGER IF EXISTS trg_Team_Delete;
 
 DELIMITER $$
 -- a team can't be deleted if its linked to any session that is in progress or completed
