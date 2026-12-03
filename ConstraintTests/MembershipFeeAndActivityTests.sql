@@ -3,12 +3,12 @@ USE upc353_2;
 DROP PROCEDURE IF EXISTS test_membership_fee_age_transition;
 -- this test makes sure, membership is properly calculated for members with different ages.
 -- This tests makes sure, for minors, a membership fee of 100 is calculated and on the other hand a membership fee of 200 is calculated for major members
--- There is an interesting case, what to do for a member in the year they turn 17. We have decided to charge major membership fees when they turn 18 in that calender year.
+-- Members pay the major fee for the calendar year in which they turn 17.
 -- this is our personal design choice. This isn't specified in the main project
 DELIMITER $$
 -- test to make sure, membership fee for a member is calculated properly
 -- this is important because this will be used to decide what fees to make and are they active or not
--- important note, members start paying major member fees when they are 18 in that calender year, its a design choice
+-- The major fee begins at 17.
 CREATE PROCEDURE test_membership_fee_age_transition()
 BEGIN
     DECLARE v_PersonID INT;
@@ -84,8 +84,8 @@ BEGIN
     UNION ALL
 
     SELECT
-        2025, 100.00, v_Fee2025,
-        IF(v_Fee2025 = 100, 'PASS', 'FAIL')
+        2025, 200.00, v_Fee2025,
+        IF(v_Fee2025 = 200, 'PASS', 'FAIL')
 
     UNION ALL
 
@@ -452,9 +452,9 @@ DROP PROCEDURE IF EXISTS test_active_without_current_payment;
 -- ==========================================================================================================================================================================
 USE upc353_2;
 DROP PROCEDURE IF EXISTS test_active_age_transition;
--- tests to make sure, that when a minor member transitions from 17 to 18, they only need to pay 100 in fees for the previous year and they shuold still be active
+-- tests to make sure, that when a minor member transitions from 16 to 17, they only need to pay 100 in fees for the previous year and they shuold still be active
 -- this test is making sure the system performs in edge cases
--- in this test, a person with DOB cur_year - 18 (in the current year they qualify for major membership fee ) is registered 3 years ago.
+-- in this test, a person with DOB cur_year - 17 (in the current year they qualify for major membership fee ) is registered 3 years ago.
 -- to be active in the current year, they only need to pay 100 dollars, (minor membership fees)
 DELIMITER $$
 CREATE PROCEDURE test_active_age_transition()
@@ -496,12 +496,12 @@ BEGIN
         SET v_SSN = LPAD(CAST(v_SSN AS UNSIGNED) + 1, 11, '0');
     END WHILE;
 
-    -- Create a person who turns 18 this year.
+    -- Create a person who turns 17 this year.
     INSERT INTO Person
         (FirstName, LastName, DOB, SSN, PhoneNumber,
          EmailAddress, Street, PostalCode)
     VALUES
-        ('Test', 'AgeTransition', MAKEDATE(v_Year - 18, 1),
+        ('Test', 'AgeTransition', MAKEDATE(v_Year - 17, 1),
          v_SSN, '5140000001', 'membership.test@example.com',
          '300 Test Street', 'H9Z 9Z9');
 

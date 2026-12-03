@@ -323,7 +323,7 @@ BEGIN
             JOIN PlayerAssignment pa
                 ON tf.FormationID = pa.FormationID
             WHERE tf.SessionID = OLD.SessionID
-              AND NOT IsMemberActive(
+              AND NOT CanParticipate(
                   pa.MemberNo, NEW.SessionDate
               )
         ) THEN

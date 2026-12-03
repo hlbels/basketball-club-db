@@ -273,7 +273,7 @@ VALUES
 -- 08. MEMBER FAMILY ASSOCIATIONS
 -- =====================================================================
 -- The project defines a minor as 6-16. Former associations end just before age 17.
--- The supplied schema has no Primary/Secondary column: each sample has one guardian.
+-- Sample links use the default Primary role after the application migration.
 -- Q17 can use historical associations for adult NBA players.
 INSERT INTO MemberFamily (MemberNo, FamilyPersonID, RelationshipType, StartDate, EndDate)
 VALUES
@@ -387,22 +387,21 @@ VALUES
 -- 11. MEMBERSHIP FEES AND PAYMENTS
 -- =====================================================================
 -- The supplied fee function uses age attained during the calendar year:
--- Minor (6-17): $100; Major (18+): $200. This differs from the project age
--- classification for members (minor 6-16), and is intentionally preserved.
+-- Minor (6-16): $100; Major (17+): $200.
 -- For 2026 activity the 2025 fee must be fully paid. 1018 and 1019 underpay 2025.
 -- Payments are dated after registration, with a maximum of four per year.
 INSERT INTO MembershipFee (Category, MinAge, MaxAge, Fee)
-VALUES ('Minor', 6, 17, 100.00), ('Major', 18, 9999, 200.00)
+VALUES ('Minor', 6, 16, 100.00), ('Major', 17, 9999, 200.00)
 ON DUPLICATE KEY UPDATE Fee = VALUES(Fee), MinAge = VALUES(MinAge), MaxAge = VALUES(MaxAge);
 
 -- 2024 membership fees
 INSERT INTO Payment (MemberNo, PaymentDate, MembershipYear, Amount, Method)
 VALUES
-    (1001, '2024-01-05', 2024, 100, 'Credit'),
-    (1002, '2024-01-05', 2024, 100, 'Cash'),
-    (1003, '2024-01-05', 2024, 100, 'Debit'),
-    (1004, '2024-01-05', 2024, 100, 'Credit'),
-    (1005, '2024-01-05', 2024, 100, 'Cash');
+    (1001, '2024-01-05', 2024, 200, 'Credit'),
+    (1002, '2024-01-05', 2024, 200, 'Cash'),
+    (1003, '2024-01-05', 2024, 200, 'Debit'),
+    (1004, '2024-01-05', 2024, 200, 'Credit'),
+    (1005, '2024-01-05', 2024, 200, 'Cash');
 
 -- 2025 membership fees
 INSERT INTO Payment (MemberNo, PaymentDate, MembershipYear, Amount, Method)
