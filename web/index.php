@@ -90,6 +90,10 @@ function readableError(Throwable $error, bool $connected = true): string
     if (!$error instanceof PDOException) { return $error->getMessage(); }
     if (!$connected) { return 'MySQL connection failed. Check the private configuration and the ENCS network or VPN.'; }
     if ($error->getCode() === '45000') { return $error->errorInfo[2] ?? 'The database rejected this change.'; }
+    if (PHP_SAPI === 'cli-server' && ($_SERVER['REMOTE_ADDR'] ?? '') === '127.0.0.1') {
+        return 'MySQL error ' . $error->getCode() . ': ' .
+            ($error->errorInfo[2] ?? 'No additional details.');
+    }
     if ($error->getCode() === '23000') { return 'This change conflicts with an existing or required record. Check duplicate values and related records.'; }
     return 'The database could not complete this request. Check schema, migrations, and server logs.';
 }
