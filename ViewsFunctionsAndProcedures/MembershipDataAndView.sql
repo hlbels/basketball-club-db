@@ -2,16 +2,16 @@ USE upc353_2;
 
 -- Seed standard categories only if not present.
 INSERT INTO MembershipFee (Category, MinAge, MaxAge, Fee)
-VALUES ('Minor', 6, 17, 100.00)
+VALUES ('Minor', 6, 16, 100.00)
 ON DUPLICATE KEY UPDATE
     MinAge = 6,
-    MaxAge = 17,
+    MaxAge = 16,
     Fee = 100.00;
 
 INSERT INTO MembershipFee (Category, MinAge, MaxAge, Fee)
-VALUES ('Major', 18, 9999, 200.00)
+VALUES ('Major', 17, 9999, 200.00)
 ON DUPLICATE KEY UPDATE
-    MinAge = 18,
+    MinAge = 17,
     MaxAge = 9999,
     Fee = 200.00;
 
@@ -114,6 +114,25 @@ END$$
 
 DELIMITER ;
 
+
+-- Returning members must be active and paid for the session's membership year.
+DROP FUNCTION IF EXISTS CanParticipate;
+DELIMITER $$
+CREATE FUNCTION CanParticipate(p_MemberNo INT, p_SessionDate DATE)
+RETURNS BOOLEAN
+READS SQL DATA
+BEGIN
+    DECLARE requiredFee DECIMAL(8,2);
+    DECLARE totalPaid DECIMAL(12,2);
+    SET requiredFee = GetRequiredMembershipFee(p_MemberNo, YEAR(p_SessionDate));
+    SELECT COALESCE(SUM(Amount), 0) INTO totalPaid
+    FROM Payment
+    WHERE MemberNo = p_MemberNo AND MembershipYear = YEAR(p_SessionDate)
+      AND PaymentDate <= LEAST(CURDATE(), p_SessionDate);
+    RETURN IsMemberActive(p_MemberNo, p_SessionDate)
+           AND requiredFee IS NOT NULL AND totalPaid >= requiredFee;
+END$$
+DELIMITER ;
 
 -- 4. VIEW: member status (Active / Inactive)
 CREATE OR REPLACE VIEW v_MemberStatus AS

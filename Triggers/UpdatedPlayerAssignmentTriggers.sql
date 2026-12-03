@@ -132,7 +132,7 @@ BEGIN
     END IF;
 
     -- constraint 4 -- member needs to be active to participate
-    IF NOT IsMemberActive(p_MemberNo, v_SessionDate) THEN
+    IF NOT CanParticipate(p_MemberNo, v_SessionDate) THEN
 
     SIGNAL SQLSTATE '45000'
     SET MESSAGE_TEXT =
